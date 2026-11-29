@@ -1,4 +1,5 @@
-SilverStripe\ORM\DatabaseAdmin:
+
+SilverStripe\Dev\Command\DbBuild:
   classname_value_remapping:
     ImageGalleryPage: Sunnysideup\ImageGalleryBasic\ImageGalleryPage
     ImageGalleryPageController: Sunnysideup\ImageGalleryBasic\ImageGalleryPageController
