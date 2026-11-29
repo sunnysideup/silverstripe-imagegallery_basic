@@ -36,16 +36,26 @@ class ImageGalleryPage extends Page
         "ImageGalleryEntries" => ImageGalleryEntry::class
     );
 
+    private static array $scaffold_cms_fields_settings = [
+        'ignoreRelations' => [
+            'ImageGalleryEntries',
+        ],
+    ];
+
     public function getCMSFields()
     {
         $fields = parent::getCMSFields();
-        $fields->addFieldToTab("Root.Gallery", $treeDropdowField = TreeDropdownField::create($name = "AutomaticallyIncludedFolderID", $title = "Quick Add from Folder", $sourceObjectName = Folder::class));
-        $treeDropdowField->setDescription('
-            Add a folder here to add a bunch of images all at once.<br />
-            <a href="/admin/assets/show/'.$this->AutomaticallyIncludedFolderID.'">see files and images</a> section to add, remove and edit images in a folder before selecting one here.
-            <br />
-            Once added, you can edit the images below as you see fit.
-        ');
+        $treeDropdowField = $fields->dataFieldByName("AutomaticallyIncludedFolderID");
+        if ($treeDropdowField) {
+            $treeDropdowField->setTitle("Quick Add from Folder");
+            $treeDropdowField->setDescription('
+                Add a folder here to add a bunch of images all at once.<br />
+                <a href="/admin/assets/show/'.$this->AutomaticallyIncludedFolderID.'">see files and images</a> section to add, remove and edit images in a folder before selecting one here.
+                <br />
+                Once added, you can edit the images below as you see fit.
+            ');
+            $fields->addFieldToTab("Root.Gallery", $treeDropdowField);
+        }
         $gridField = new GridField('images', 'Linked images', $this->ImageGalleryEntries(), GridFieldConfig_RelationEditor::create());
         $fields->addFieldToTab("Root.Gallery", $gridField);
         if (class_exists(DataObjectSorterController::class)) {
