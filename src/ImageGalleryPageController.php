@@ -13,7 +13,7 @@ use DataObjectSorterController;
 
 
 
-use PrettyPhoto;
+use Sunnysideup\PrettyPhoto\PrettyPhoto;
 use Sunnysideup\ImageGalleryBasic\ImageGalleryPage;
 use SilverStripe\Assets\Folder;
 use Sunnysideup\ImageGalleryBasic\Model\ImageGalleryEntry;
@@ -34,7 +34,7 @@ class ImageGalleryPageController extends PageController
     public function init()
     {
         parent::init();
-        if (class_exists("PrettyPhoto")) {
+        if (class_exists(PrettyPhoto::class)) {
             PrettyPhoto::include_code();
         }
     }

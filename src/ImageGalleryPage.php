@@ -20,7 +20,7 @@ class ImageGalleryPage extends Page
 {
     private static $table_name = 'ImageGalleryPage';
 
-    private static $icon = "imagegallery_basic/images/treeicons/ImageGalleryPage";
+    private static $icon = "sunnysideup/imagegallery_basic: client/images/treeicons/ImageGalleryPage-file.gif";
 
     private static $allowed_children = array(ImageGalleryPage::class); //can also be "none";
 
