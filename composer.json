@@ -22,7 +22,7 @@
     }
   ],
   "require": {
-    "sunnysideup/prettyphoto": "5.x-dev",
+    "sunnysideup/prettyphoto": "dev-main",
     "silverstripe/recipe-cms": "^4.0 || ^5.0"
   },
   "extra": {
