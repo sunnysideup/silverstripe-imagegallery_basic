@@ -3,12 +3,10 @@
 namespace Sunnysideup\ImageGalleryBasic;
 
 use Page;
-use PageController;
 
 use Sunnysideup\ImageGalleryBasic\ImageGalleryPage;
 use SilverStripe\Assets\Folder;
 use Sunnysideup\ImageGalleryBasic\Model\ImageGalleryEntry;
-use SilverStripe\Forms\TreeDropdownField;
 use SilverStripe\Forms\GridField\GridFieldConfig_RelationEditor;
 use SilverStripe\Forms\GridField\GridField;
 use SilverStripe\Forms\LiteralField;
@@ -20,21 +18,21 @@ class ImageGalleryPage extends Page
 {
     private static $table_name = 'ImageGalleryPage';
 
-    private static $icon = "sunnysideup/imagegallery_basic: client/images/treeicons/ImageGalleryPage-file.gif";
+    private static $cms_icon = "sunnysideup/imagegallery_basic: client/images/treeicons/ImageGalleryPage-file.gif";
 
-    private static $allowed_children = array(ImageGalleryPage::class); //can also be "none";
+    private static $allowed_children = [ImageGalleryPage::class]; //can also be "none";
 
     private static $default_child = ImageGalleryPage::class;
 
-    private static $description = "Page used to display images in a gallery";
+    private static $class_description = "Page used to display images in a gallery";
 
-    private static $has_one = array(
+    private static $has_one = [
         "AutomaticallyIncludedFolder" => Folder::class
-    );
+    ];
 
-    private static $has_many = array(
+    private static $has_many = [
         "ImageGalleryEntries" => ImageGalleryEntry::class
-    );
+    ];
 
     private static array $scaffold_cms_fields_settings = [
         'ignoreRelations' => [
@@ -56,7 +54,7 @@ class ImageGalleryPage extends Page
             ');
             $fields->addFieldToTab("Root.Gallery", $treeDropdowField);
         }
-        $gridField = new GridField('images', 'Linked images', $this->ImageGalleryEntries(), GridFieldConfig_RelationEditor::create());
+        $gridField = GridField::create('images', 'Linked images', $this->ImageGalleryEntries(), GridFieldConfig_RelationEditor::create());
         $fields->addFieldToTab("Root.Gallery", $gridField);
         if (class_exists(DataObjectSorterController::class)) {
             $fields->addFieldToTab(
@@ -73,24 +71,24 @@ class ImageGalleryPage extends Page
                     )
             );
         } else {
-            $fields->addFieldToTab("Root.Gallery", new NumericField($name = "Sort", "Sort index number (the lower the number, the earlier it shows up"));
+            $fields->addFieldToTab("Root.Gallery", NumericField::create($name = "Sort", "Sort index number (the lower the number, the earlier it shows up"));
         }
         return $fields;
     }
 
-    public function onBeforeWrite()
+    protected function onBeforeWrite()
     {
         parent::onBeforeWrite();
         $imageAdded = false;
         if ($this->AutomaticallyIncludedFolderID) {
             if ($folder = Folder::get()->byID($this->AutomaticallyIncludedFolderID)) {
-                if ($files = Image::get()->filter("ParentID", $folder->ID)) {
+                if ($files = Image::get()->filter(["ParentID" => $folder->ID])) {
                     foreach ($files as $file) {
-                        if (ImageGalleryEntry::get()->filter(array("ImageID" => $file->ID, "ParentID" => $this->ID))->count()) {
+                        if (ImageGalleryEntry::get()->filter(["ImageID" => $file->ID, "ParentID" => $this->ID])->count()) {
                             //do nothing
                             //debug::log("already exists");
                         } else {
-                            $ImageGalleryEntry = new ImageGalleryEntry();
+                            $ImageGalleryEntry = ImageGalleryEntry::create();
                             $ImageGalleryEntry->Title = $file->Title;
                             $ImageGalleryEntry->ImageID = $file->ID;
                             $ImageGalleryEntry->ParentID = $this->ID;
@@ -108,14 +106,15 @@ class ImageGalleryPage extends Page
         } else {
             //debug::log("B");
         }
-        if ($ImageGalleryEntries = ImageGalleryEntry::get()->filter(array("ParentID" => $this->ID))) {
+        if ($ImageGalleryEntries = ImageGalleryEntry::get()->filter(["ParentID" => $this->ID])) {
             foreach ($ImageGalleryEntries as $ImageGalleryEntry) {
                 $image = Image::get()
-                    ->filter(array("ID" => $ImageGalleryEntry->ImageID))
-                    ->exclude(array("Title" => $ImageGalleryEntry->Title))
+                    ->filter(["ID" => $ImageGalleryEntry->ImageID])
+                    ->exclude(["Title" => $ImageGalleryEntry->Title])
                     ->First();
                 if ($image) {
-                    $image->Title = $image->Name = $ImageGalleryEntry->Title;
+                    $image->Title = $ImageGalleryEntry->Title;
+                    $image->Name = $ImageGalleryEntry->Title;
                     $image->write();
                 }
             }
@@ -129,9 +128,8 @@ class ImageGalleryPage extends Page
     public function NextGallery()
     {
         $pages = ImageGalleryPage::get()
-            ->exclude(array("ID" => $this->ID))
-            ->where("TimeDiff(\"Created\",'".$this->Created."') > 0")
-            ->sort("Created", "ASC")
+            ->exclude(["ID" => $this->ID])
+            ->where("TimeDiff(\"Created\",'".$this->Created."') > 0")->sort(["Created" => "ASC"])
             ->limit(1);
         if ($pages) {
             foreach ($pages as $page) {
@@ -143,9 +141,8 @@ class ImageGalleryPage extends Page
     public function PreviousGallery()
     {
         $pages = ImageGalleryPage::get()
-            ->exclude(array("ID" => $this->ID))
-            ->where("TimeDiff(\"Created\",'".$this->Created."') < 0")
-            ->sort("Created", "DESC")
+            ->exclude(["ID" => $this->ID])
+            ->where("TimeDiff(\"Created\",'".$this->Created."') < 0")->sort(["Created" => "DESC"])
             ->limit(1);
         if ($pages) {
             foreach ($pages as $page) {
