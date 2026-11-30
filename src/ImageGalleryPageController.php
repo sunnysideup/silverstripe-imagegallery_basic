@@ -21,7 +21,7 @@ class ImageGalleryPageController extends PageController
 
     public function updateimagegalleryentries()
     {
-        $this->onBeforeWrite();
+        $this->data()->write();
         return [];
     }
 }
