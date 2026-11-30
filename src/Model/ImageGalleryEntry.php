@@ -14,40 +14,40 @@ class ImageGalleryEntry extends DataObject
 
     private static $plural_name = "Image Gallery Pictures";
 
-    private static $db = array(
+    private static $db = [
         "Title" => "Varchar(100)",
         "Sort" => "Int"
-    );
+    ];
 
-    private static $has_one = array(
+    private static $has_one = [
         "Parent" => SiteTree::class,
         "Image" => Image::class
-    );
+    ];
 
-    private static $searchable_fields = array(
+    private static $searchable_fields = [
         "Title" => "PartialMatchFilter"
-    );
+    ];
 
-    private static $summary_fields = array(
+    private static $summary_fields = [
         "Image.CMSThumbNail" => "Image",
         "Title" => "Title"
-    );
+    ];
 
-    private static $field_labels = array(
+    private static $field_labels = [
         "Sort" => "Sorting Index Number (lower numbers show first)"
-    );
+    ];
 
-    private static $casting = array(
+    private static $casting = [
         "BestTitle" => "Varchar"
-    );
+    ];
 
     //CRUD settings
 
     private static $default_sort = "Sort ASC, Title ASC";
 
-    private static $defaults = array(
+    private static $defaults = [
         "Sort" => 100
-    );
+    ];
 
     public function getBestTitle()
     {
