@@ -4,7 +4,7 @@ class ImagegalleryBasicTest extends SapphireTest
 {
     protected $usesDatabase = false;
 
-    protected $requiredExtensions = array();
+    protected $requiredExtensions = [];
 
     public function TestDevBuild()
     {
