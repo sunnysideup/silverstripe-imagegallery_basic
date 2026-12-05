@@ -8,13 +8,37 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/imagegallery_basic/d/monthly)](https://packagist.org/packages/sunnysideup/imagegallery_basic)
 
 
-## Documentation
+## TL;DR
 
+Adds a basic image gallery to your Silverstripe
+website.
 
+### Developer
 
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/imagegallery_basic/classes.xhtml)
+Nicolaas Francken [at] sunnysideup.co.nz
+
+### Requirements
+
+see composer.json
+
+### Documentation
+
+Please contact author for more details.
+
+Any bug reports and/or feature requests will be
+looked at in detail
+
+We are also very happy to provide personalised support
+for this module in exchange for a small donation.
+
+### Installation Instructions
+
+1. Find out how to add modules to SS and add module as per usual.
+
+2. Review configs and add entries to app/_config/config.yml
+(or similar) as necessary.
+In the _config/ folder of this module
+you can usually find some examples of config options (if any).
 
 
 ## Requirements
